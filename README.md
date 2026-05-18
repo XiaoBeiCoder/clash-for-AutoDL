@@ -69,6 +69,16 @@ cp .env.example .env
 vim .env
 ```
 
+推荐在新机上补充以下配置（尤其是 `CLASH_UA`）：
+
+```bash
+export CLASH_URL="你的订阅链接"
+export CLASH_UA="mihomo"
+```
+
+> **说明：** 部分订阅链接会根据 `User-Agent` 返回不同格式。`CLASH_UA="mihomo"` 可确保返回 Clash YAML，避免配置下载后无法解析。
+
+
 ![2.png](https://s2.loli.net/2024/06/20/OXfREWDBgvjw4Kb.png)
 
 ![3.png](https://s2.loli.net/2024/06/20/S4t8ZlVjiOKuo7n.png)
