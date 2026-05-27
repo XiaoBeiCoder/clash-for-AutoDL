@@ -355,6 +355,12 @@ Clash for AutoDL 健康检查
 
 4. 由于独享IP和带宽的价格昂贵，AutoDL平台采用同地区的实例共享带宽方案，不对实例的网络带宽和流量进行单独计费。一个地区的带宽约为1~2Gbps，上下行带宽相等。因此，有些同学反应安装的时候下载速度太慢了。建议避开高峰时段，考虑在早上或者晚上的时段进行下载，以提高下载速度。
 
+5. 如果日志里出现 `Parse config error: DNS FallbackGeosite... list gfw not found in GeoSite.dat`，说明订阅中的 `fallback-filter.geosite: [gfw]` 与当前 GeoSite 数据不兼容。启动脚本已内置自动兼容处理，会移除该字段后再启动。
+
+6. 启动末尾显示 `正在测试网络连接...网络连接测试失败` 不一定代表服务启动失败。请优先检查：
+   - `curl http://127.0.0.1:9090/version` 是否有返回
+   - `http://localhost:9090/ui/` 是否可访问
+
 <details>
 <summary>更新日志</summary>
 

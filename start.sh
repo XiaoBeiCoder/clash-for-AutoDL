@@ -461,6 +461,12 @@ else
     fi
 fi
 
+# 兼容处理：部分环境 GeoSite.dat 不包含 gfw 列表，可能导致启动直接失败
+if grep -qE 'geosite:[[:space:]]*\[gfw\]' "$Config_File"; then
+    sed -i 's/geosite: \[gfw\], //g; s/, geosite: \[gfw\]//g' "$Config_File"
+    echo -e "${YELLOW}检测到 geosite:[gfw]，已自动移除以兼容当前 GeoSite 数据${NC}"
+fi
+
 # 合并配置文件 (仅当模板文件存在时)
 if [ -f "$TEMPLATE_FILE" ]; then
     if [ -x "$YQ_BINARY" ]; then
