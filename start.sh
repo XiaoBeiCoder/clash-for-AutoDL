@@ -626,7 +626,7 @@ if [ "$auto_proxy_enabled" = false ]; then
     echo -e "${GREEN}[√] 已临时开启代理进行测试${NC}"
 fi
 
-if curl -s -o /dev/null -w "%{http_code}" google.com | grep -qE '^[0-9]+$'; then
+if timeout 12s curl -sS -o /dev/null -w "%{http_code}" https://www.google.com | grep -qE '^[0-9]+$'; then
     echo -e "${GREEN}网络连接测试成功。${NC}"
 else
     echo -e "${RED}网络连接测试失败。请检查您的网络和 Clash 配置。${NC}"
